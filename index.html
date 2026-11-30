@@ -719,6 +719,57 @@
     .hero-desc { display: none; }
     .hero-vsl { max-width: 100%; }
   }
+
+  /* ── FORMULARIO DE LLAMADA ── */
+  .call-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+    padding: 1.25rem; background: rgba(28,22,16,0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .call-modal.open { display: flex; animation: callFade .25s ease; }
+  @keyframes callFade { from { opacity: 0; } to { opacity: 1; } }
+  .call-card { position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 2.5rem); overflow-y: auto;
+    background: var(--bg); border: 1px solid rgba(200,148,42,0.35); border-radius: 22px;
+    box-shadow: 0 24px 70px rgba(28,22,16,0.35); padding: 1.9rem 2rem 1.5rem; text-align: left;
+    font-family: 'DM Sans', sans-serif; color: var(--text); animation: callUp .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes callUp { from { transform: translateY(24px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+  .call-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+    background: var(--bg2); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+  .call-close:hover { background: var(--bg3); color: var(--text); }
+  .call-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 .5rem; }
+  .call-title { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 36px; line-height: 1.05; margin: 0 0 .5rem;
+    background: linear-gradient(135deg, var(--accent), #6B4510); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .call-sub { font-size: 14.5px; color: var(--muted); line-height: 1.5; margin: 0 0 1.1rem; }
+  .call-form label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: .7rem; }
+  .call-form label small { font-weight: 400; color: var(--muted); }
+  .call-form input, .call-form select, .call-form textarea { display: block; width: 100%; margin-top: .35rem; box-sizing: border-box;
+    font: 400 15px 'DM Sans', sans-serif; color: var(--text); background: var(--white);
+    border: 1px solid var(--bg3); border-radius: 12px; padding: .65rem .9rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .call-form select { appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+  .call-form textarea { resize: vertical; min-height: 70px; }
+  .call-form input:focus, .call-form select:focus, .call-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,148,42,.18); }
+  .call-form .invalid { border-color: #B4462E !important; }
+  .call-err { display: none; color: #B4462E; font-size: 12px; font-weight: 500; margin-top: .3rem; }
+  .call-err.show { display: block; }
+  .call-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; align-items: start; }
+  .call-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+  .call-submit { width: 100%; margin-top: .4rem; border: 0; cursor: pointer; padding: 1rem 1.5rem; font-size: 16px; }
+  .call-card button.btn-primary { font-family: 'DM Sans', sans-serif; font-weight: 700; }
+  .call-submit[disabled] { opacity: .7; cursor: wait; }
+  .call-legal { font-size: 11.5px; color: var(--muted); text-align: center; margin: .9rem 0 0; }
+  .call-done { display: none; text-align: center; padding: 1.5rem 0 .5rem; }
+  .call-done .call-check { width: 60px; height: 60px; margin: 0 auto 1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #1A1208; font-size: 30px; }
+  .call-done p { font-size: 16px; line-height: 1.55; color: var(--text); margin: 0 0 1.4rem; }
+  .call-card.sent .call-form, .call-card.sent .call-head { display: none; }
+  .call-card.sent .call-done { display: block; }
+  body.call-lock { overflow: hidden; }
+  @media (max-width: 620px) {
+    .call-modal { padding: .6rem; align-items: stretch; }
+    .call-card { max-height: none; height: 100%; border-radius: 18px; padding: 1.8rem 1.25rem 1.4rem; }
+    .call-title { font-size: 30px; }
+    .call-row { grid-template-columns: 1fr; }
+    .call-card.sent { height: auto; margin: auto 0; }
+  }
 </style>
 
 <!-- Meta Pixel Code -->
@@ -833,8 +884,7 @@ src="https://www.facebook.com/tr?id=1612968749813254&ev=PageView&noscript=1"
   </div>
   <div class="step2-cta fade-up">
     <p class="step-label"><span class="step-num">Paso 2</span> Agenda una llamada</p>
-    <!-- Reemplazar este href por el link de Calendly / agenda de Raghava cuando lo tengamos -->
-    <a href="https://wa.me/message/AHE6R6YVRIXBH1" target="_blank" class="btn-primary step2-btn">Agendar mi llamada</a>
+    <a href="#agendar" role="button" data-open-call class="btn-primary step2-btn">Agendar mi llamada</a>
   </div>
   <div class="scroll-hint">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -917,7 +967,7 @@ src="https://www.facebook.com/tr?id=1612968749813254&ev=PageView&noscript=1"
 
     </div>
     <div style="text-align: center; margin-top: 2.5rem;" class="fade-up">
-      <a  data-fillout-id="uftUBP8hbVus" data-fillout-embed-type="popup" data-fillout-popup-size="medium" data-fillout-inherit-parameters class="btn-primary" style="display: inline-block; width: auto; padding: 1rem 3rem;">Quiero saber más</a>
+      <a data-open-call href="#agendar" role="button" class="btn-primary" style="display: inline-block; width: auto; padding: 1rem 3rem;">Quiero saber más</a>
     </div>
   </div>
 </section>
@@ -1013,7 +1063,7 @@ src="https://www.facebook.com/tr?id=1612968749813254&ev=PageView&noscript=1"
 <!-- ═══ BOTÓN POST FAQ ═══ -->
 <section style="padding: 3rem 0; text-align: center; position: relative; z-index: 1;">
   <div class="container">
-    <a  data-fillout-id="uftUBP8hbVus" data-fillout-embed-type="popup" data-fillout-popup-size="medium" data-fillout-inherit-parameters class="btn-primary" style="display: inline-block; width: auto; padding: 1.1rem 3.5rem; font-size: 17px;">Quiero saber más</a>
+    <a data-open-call href="#agendar" role="button" class="btn-primary" style="display: inline-block; width: auto; padding: 1.1rem 3.5rem; font-size: 17px;">Quiero saber más</a>
   </div>
 </section>
 
@@ -1239,8 +1289,7 @@ src="https://www.facebook.com/tr?id=1612968749813254&ev=PageView&noscript=1"
     </div>
     <div class="fade-up">
       <div style="text-align:center; margin-top: 2rem;" class="fade-up">
-      <a class="btn-primary" style="display:inline-block;width:auto;padding:1rem 3rem;cursor:pointer;"
-         data-fillout-id="uftUBP8hbVus" data-fillout-embed-type="popup" data-fillout-popup-size="medium" data-fillout-inherit-parameters>
+      <a class="btn-primary" style="display:inline-block;width:auto;padding:1rem 3rem;cursor:pointer;" data-open-call href="#agendar" role="button">
         Quiero saber más
       </a>
     </div>
@@ -1291,7 +1340,7 @@ src="https://www.facebook.com/tr?id=1612968749813254&ev=PageView&noscript=1"
       <p class="urgency-text"><strong>Cupos limitados.</strong> La formación trabaja con grupos pequeños para garantizar acompañamiento real. Una vez completos los cupos, cerramos inscripciones.</p>
     </div>
 
-    <a  data-fillout-id="uftUBP8hbVus" data-fillout-embed-type="popup" data-fillout-popup-size="medium" data-fillout-inherit-parameters class="btn-primary fade-up">Quiero saber más</a>
+    <a data-open-call href="#agendar" role="button" class="btn-primary fade-up">Quiero saber más</a>
     <a href="https://wa.me/message/AHE6R6YVRIXBH1" class="btn-secondary fade-up" target="_blank">Tengo preguntas, quiero hablar con Raghava</a>
 
     <div class="closing fade-up">
@@ -1342,7 +1391,6 @@ function toggleFaq(btn) {
 
 
 
-<script src="https://server.fillout.com/embed/v1/" async></script>
 <script>
 /* ── VSL: MP4 propio con respaldo a YouTube ── */
 (function(){
@@ -1380,6 +1428,124 @@ function toggleFaq(btn) {
     } else {
       var vd=document.createElement('video'); vd.src=u; vd.controls=true; vd.preload='metadata'; vd.playsInline=true; box.appendChild(vd);
     }
+  });
+})();
+</script>
+
+<!-- ── FORMULARIO DE LLAMADA (modal) ── -->
+<div class="call-modal" id="callModal" aria-hidden="true">
+  <div class="call-card" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+    <button type="button" class="call-close" data-close-call aria-label="Cerrar">&times;</button>
+    <div class="call-head">
+      <p class="call-eyebrow">Formación de Astrología Védica 2027</p>
+      <h2 class="call-title" id="callTitle">Agenda tu llamada</h2>
+      <p class="call-sub">Completa tus datos y te escribimos por WhatsApp para coordinar una llamada contigo.</p>
+    </div>
+    <form class="call-form" id="callForm" novalidate>
+      <label>Nombre y apellido
+        <input name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre y apellido">
+        <span class="call-err">Escribe tu nombre y apellido.</span>
+      </label>
+      <div class="call-row">
+        <label>Email
+          <input name="email" type="email" required autocomplete="email" placeholder="tu@email.com">
+          <span class="call-err">Escribe un email válido.</span>
+        </label>
+        <label>WhatsApp con código de país
+          <input name="whatsapp" type="tel" required autocomplete="tel" placeholder="+54 9 11 1234 5678">
+          <span class="call-err">Incluye el código de país.</span>
+        </label>
+      </div>
+      <div class="call-row">
+        <label>País
+          <select name="pais" required>
+            <option value="" disabled selected>Elige tu país</option>
+            <option>Argentina</option><option>Uruguay</option><option>Chile</option><option>México</option>
+            <option>Colombia</option><option>España</option><option>Perú</option><option>Otro</option>
+          </select>
+          <span class="call-err">Elige tu país.</span>
+        </label>
+        <label>Experiencia con la astrología
+        <select name="experiencia" required>
+          <option value="" disabled selected>Elige una opción</option>
+          <option>Ninguna, estoy empezando</option>
+          <option>Algo, aprendí por mi cuenta</option>
+          <option>Ya estudié astrología</option>
+        </select>
+        <span class="call-err">Elige una opción.</span>
+      </label>
+      </div>
+      <label>¿Qué te gustaría lograr con la formación? <small>(opcional)</small>
+        <textarea name="objetivo" rows="2" maxlength="500" placeholder="Cuéntanos en pocas palabras"></textarea>
+      </label>
+      <input name="sitio" class="call-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn-primary call-submit">Quiero mi llamada</button>
+      <p class="call-legal">Usamos tus datos solo para contactarte sobre la formación.</p>
+    </form>
+    <div class="call-done" aria-live="polite">
+      <div class="call-check">&#10003;</div>
+      <p id="callDoneMsg"></p>
+      <button type="button" class="btn-primary" data-close-call style="border:0;cursor:pointer;padding:.9rem 2.6rem;">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── FORMULARIO DE LLAMADA ──
+   Configuración: pegar la URL formResponse del Google Form y los entry.NNN de cada pregunta. */
+const CALL_FORM = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXT7ZuOWnDI7Fp0fXLfOKKudt106G5pFHJdhrG9cMmJjpu5w/formResponse", fields: { nombre: "entry.44661170", email: "entry.1331213060", whatsapp: "entry.2062458051", pais: "entry.2036997099", experiencia: "entry.827124333", objetivo: "entry.1986034463" } };
+(function(){
+  var modal=document.getElementById('callModal'); if(!modal) return;
+  var card=modal.querySelector('.call-card'), form=document.getElementById('callForm'),
+      btn=form.querySelector('.call-submit'), done=document.getElementById('callDoneMsg'), sent=false, lastFocus=null;
+  function open(e){ if(e) e.preventDefault(); lastFocus=document.activeElement;
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('call-lock');
+    setTimeout(function(){ var f=sent?modal.querySelector('.call-done [data-close-call]'):form.querySelector('input[name=nombre]'); if(f) f.focus(); },60);
+    if(window.fbq) fbq('trackCustom','AbrirFormularioLlamada'); }
+  function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('call-lock');
+    if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  document.querySelectorAll('[data-open-call]').forEach(function(a){ a.addEventListener('click',open); });
+  modal.querySelectorAll('[data-close-call]').forEach(function(b){ b.addEventListener('click',close); });
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) close(); });
+  if(location.hash==='#agendar') open();
+
+  function check(el){
+    var v=(el.value||'').trim(), ok=true;
+    if(el.required&&!v) ok=false;
+    else if(el.type==='email') ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    else if(el.name==='whatsapp') ok=v.replace(/\D/g,'').length>=8;
+    el.classList.toggle('invalid',!ok);
+    var err=el.parentNode.querySelector('.call-err'); if(err) err.classList.toggle('show',!ok);
+    return ok;
+  }
+  form.querySelectorAll('input,select,textarea').forEach(function(el){
+    el.addEventListener(el.tagName==='SELECT'?'change':'blur',function(){ if(el.name!=='sitio') check(el); });
+    el.addEventListener('input',function(){ if(el.classList.contains('invalid')) check(el); });
+  });
+
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(form.sitio.value) return;            // trampa anti-spam
+    var els=[].slice.call(form.querySelectorAll('input[required],select[required]')), bad=null;
+    els.forEach(function(el){ if(!check(el)&&!bad) bad=el; });
+    if(bad){ bad.focus(); return; }
+    if(sent) return; sent=true;             // un solo envío y un solo Lead
+    btn.disabled=true; btn.textContent='Enviando…';
+    var get=function(k){ var el=form.elements[k]; return el?String(el.value||'').trim():''; };
+    var body=new URLSearchParams();
+    Object.keys(CALL_FORM.fields).forEach(function(k){ if(CALL_FORM.fields[k]) body.set(CALL_FORM.fields[k],get(k)); });
+    if(CALL_FORM.url){
+      await Promise.race([
+        fetch(CALL_FORM.url,{method:'POST',mode:'no-cors',body:body}).catch(function(){}),
+        new Promise(function(r){ setTimeout(r,4000); })
+      ]);
+    } else { console.warn('CALL_FORM.url vacío: modo prueba, no se envió nada.'); }
+    if(window.fbq) fbq('track','Lead',{content_name:'Formacion Jyotish 2027 - Llamada'});
+    var nombre=get('nombre').split(' ')[0]||'';
+    done.textContent='¡Listo'+(nombre?', '+nombre:'')+'! Recibimos tus datos. En breve te escribimos por WhatsApp para agendar tu llamada.';
+    card.classList.add('sent');
+    var c=modal.querySelector('.call-done [data-close-call]'); if(c) c.focus();
   });
 })();
 </script>
